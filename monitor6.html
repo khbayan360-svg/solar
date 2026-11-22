@@ -250,8 +250,8 @@ function render() {
   w.textContent = S.fail ? 'تعذر جلب البيانات: ' + S.fail + ' — UID الحساب الحالي: ' + (S.uid || '?') : (!d.ts ? 'لا توجد بيانات بعد — شغّل رفع البيانات من البرنامج المحلي.' : 'المحطة غير متصلة بالإنترنت منذ ' + dur((now - d.ts) / 1000) + ' — البيانات المعروضة قديمة.');
   const cnt = k => L.filter(x => x.s === k).length;
   const tp = L.reduce((a, x) => a + (x.s === 'online' || x.s === 'waiting' ? (x.p || 0) : 0), 0);
-  const te = L.reduce((a, x) => a + (x.e || 0), 0), tt = L.reduce((a, x) => a + (x.E || 0), 0);
-  const tiles = [['القدرة الإجمالية', fx(tp / 1000, 1) + ' kW'], ['طاقة اليوم', fx(te, 1) + ' kWh'], ['الطاقة الكلية', fx(tt, 1) + ' kWh']];
+  const te = L.reduce((a, x) => a + (x.e || 0), 0);
+  const tiles = [['القدرة الإجمالية', fx(tp / 1000, 1) + ' kW'], ['طاقة اليوم', fx(te, 1) + ' kWh']];
   if (S.rev) tiles.push(['الإيراد اليومي', S.tar ? money(te) : 'أدخل السعر']);
   tiles.push(['طبيعي', cnt('online')], ['انتظار', cnt('waiting')], ['عطل', cnt('fault')], ['غير متصل', cnt('offline')]);
   $('sum').innerHTML = tiles.map(x => '<div class="tile' + (x[0] === 'الإيراد اليومي' ? ' rev' : '') + '"><span class="mut">' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
@@ -263,7 +263,7 @@ function render() {
 function cards(L) {
   return '<div class="cards c' + S.cols + '">' + L.map(x => '<div class="card s-' + x.s + '"><h3><span>' + esc(x.n) + '</span>' + badge(x.s) + '</h3><div class="mut">#' + x.a + ' · ' + esc(BR[x.b] || x.b) + '</div>' +
     '<div class="big">' + fx((x.p || 0) / 1000, 1) + ' <small class="mut">kW</small></div>' +
-    '<div class="row">طاقة اليوم<b>' + fx(x.e, 1) + ' kWh</b></div><div class="row">الطاقة الكلية<b>' + fx(x.E, 1) + ' kWh</b></div>' +
+    '<div class="row">طاقة اليوم<b>' + fx(x.e, 1) + ' kWh</b></div>' +
     (S.rev && S.tar ? '<div class="row gold">إيراد اليوم<b>' + money(x.e) + '</b></div>' : '') +
     '<div class="row">الحرارة<b>' + fx(x.t, 1) + ' °م</b></div><div class="row">التردد<b>' + fx(x.f, 2) + ' Hz</b></div>' +
     (x.s === 'fault' ? '<div class="row" style="color:var(--bad)">كود العطل<b style="color:var(--bad)">' + esc(x.c) + '</b></div>' : '') + '</div>').join('') + '</div>';
